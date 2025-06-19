@@ -936,7 +936,7 @@ class TilerFactory(BaseFactory):
             }
             if tile_format:
                 route_params["format"] = tile_format.value
-            tiles_url = self.url_for(request, "tile", **route_params)
+            tiles_url = self.url_for(request, "tile", **route_params).replace("http://", "https://", 1)
 
             qs_key_to_remove = [
                 "tilematrixsetid",
